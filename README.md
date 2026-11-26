@@ -143,11 +143,32 @@ make dev
 
 ### Test Client
 
-Optionally, run the client to connect to the server:
+With the server running, start the client in another terminal (from the project root):
 
 ```bash
-./build/prod/client   # or ./build/dev/client
+./build/prod/client          # interactive mode (or ./build/dev/client)
+./build/prod/client --demo   # send a fixed list of sample commands and exit
 ```
+
+In interactive mode you type commands at the prompt; `help` lists them and `quit` (or Ctrl-D) exits:
+
+```
+kache> set name Alice
+(nil)
+kache> get name
+"Alice"
+kache> zadd lb 10 bob
+(nil)
+kache> zquery lb 0 "" 0 10
+1)
+   "bob"
+2)
+   (double) 10
+```
+
+You can run several clients at once against the same server, one per terminal, and they all see the same data. The server closes connections that are idle for 5 seconds; the interactive client reconnects automatically and retries the command.
+
+> Arguments are split on whitespace, so values cannot contain spaces.
 
 ### Running the Benchmark (Production Only)
 
